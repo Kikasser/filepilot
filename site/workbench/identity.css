@@ -17,3 +17,39 @@ body.FilePilot>header{width:100%;padding:16px max(4%,calc((100% - 1240px)/2));ba
 .ws-header,.ws-foot{background:var(--navy)!important;color:var(--cream)!important}.ws-header a,.ws-foot a{color:var(--cream)!important}.ws-main{background:var(--cream)}body:has(.ws-main){background:var(--cream)}.ws-hero{background:var(--navy)!important;color:var(--cream)!important}.ws-tag{color:var(--gold)!important}.ws-kpi,.ws-card{background:#fff9e4!important;border-color:#bcb18c!important}.ws-card h2,.ws-card h3{color:var(--navy)!important}.ws-drop,.ws-explain article{background:var(--cream)!important}.ws-btn.primary{background:var(--navy)!important;color:var(--cream)!important}
 .FilePilot :focus-visible{outline:3px solid var(--green);outline-offset:3px}.fp-skip{position:absolute;top:-100px}.fp-skip:focus{top:5px;left:5px;background:var(--gold);color:var(--navy);padding:10px;z-index:99}
 @media(max-width:920px){.FilePilot>header{flex-wrap:wrap;gap:10px}.fp-nav{order:3;width:100%}.fp-grid{grid-template-columns:repeat(2,1fr)}.fp-nav details>div{z-index:9}.FilePilot .hero{min-height:0}}@media(max-width:670px){.FilePilot .hero{grid-template-columns:1fr;padding:22px}.fp-hero-art{padding:12px}.fp-strip{grid-template-columns:1fr}.fp-strip>div{padding:11px 14px}.fp-strip strong{font-size:1.1rem}.fp-grid{grid-template-columns:1fr}.fp-head{align-items:start;flex-direction:column;gap:6px}.fp-nav{gap:2px;font-size:.83rem}.fp-nav a,.fp-nav summary{padding:7px}.fp-nav details>div{left:-15px;width:210px}.FilePilot nav.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}.FilePilot .work{grid-template-columns:1fr}}
+
+/* PDF is FilePilot's signature red family. Exact palette red is used for visual areas;
+   the darker red is reserved for text/buttons so small labels retain contrast. */
+:root{--pdf-red:#FD151B;--pdf-red-ink:#B70F18;--pdf-red-pale:#FCE0D5}
+.FilePilot .fp-art-file:first-child{background:var(--pdf-red);color:#000103;box-shadow:0 0 0 1px var(--pdf-red)}
+.FilePilot .fp-art-file:first-child strong{font-size:1.55rem}
+.FilePilot .fp-art-file:first-child span{font-weight:750}
+.FilePilot .fp-art-meter>small:first-child{display:block;margin-bottom:3px}
+.FilePilot .fp-art-meter b{display:block;line-height:1.2}
+.FilePilot .fp-art-meter .fp-bar i{background:linear-gradient(to right,var(--pdf-red) 0 57.1429%,var(--green) 57.1429% 85.7143%,var(--gold) 85.7143% 100%)}
+.FilePilot .fp-tile[href$="/pdf-studio/"]{background:var(--pdf-red);color:#000103;border-color:var(--pdf-red);box-shadow:0 4px 0 var(--pdf-red-ink);position:relative;overflow:hidden}
+.FilePilot .fp-tile[href$="/pdf-studio/"] strong{font-size:1.65rem;letter-spacing:-.045em}
+.FilePilot .fp-tile[href$="/pdf-studio/"] span{font-weight:850}
+.FilePilot .fp-tile[href$="/pdf-studio/"] small{opacity:1}
+.FilePilot .fp-tile[href$="/pdf-studio/"]:hover{background:#e71218;box-shadow:0 4px 0 var(--pdf-red-ink)}
+.FilePilot #cat-PDF{padding:22px;background:var(--pdf-red-pale);border:2px solid var(--pdf-red);border-left:8px solid var(--pdf-red);border-radius:12px;margin-top:22px}
+.FilePilot #cat-PDF>h2{color:var(--pdf-red-ink);margin:0 0 17px;display:flex;align-items:center;gap:12px;font-size:2rem}
+.FilePilot #cat-PDF>h2:before{content:"PDF";background:var(--pdf-red);color:#000103;font-size:.78rem;letter-spacing:.04em;padding:8px 11px;border-radius:6px;font-weight:850}
+.FilePilot .card[data-kind=PDF]{background:#fff5e2;border-color:#D59E94;border-left:4px solid var(--pdf-red)}
+.FilePilot .card[data-kind=PDF] b{background:var(--pdf-red);color:#000103;font-weight:850}
+.FilePilot .card[data-kind=PDF]:hover{background:#f8c4b6}
+.FilePilot .mini[data-filter=PDF]{background:var(--pdf-red);color:#000103;border-color:var(--pdf-red)}
+.FilePilot .mini[data-filter=PDF][aria-pressed=true]{background:var(--pdf-red-ink);color:#fff;border-color:var(--pdf-red-pale);box-shadow:0 0 0 2px var(--pdf-red)}
+.FilePilot .fp-nav details:first-child a[href$="#cat-PDF"]{border-left:4px solid var(--pdf-red);color:var(--pdf-red-ink);font-weight:850}
+.FilePilot .tooltitle:has(+ .work form[data-mode^=pdf]),.FilePilot main[data-tool=unir] .tooltitle,.FilePilot main[data-tool=dividir] .tooltitle,.FilePilot main[data-tool=extraer] .tooltitle,.FilePilot main[data-tool=word-a-pdf] .tooltitle,.FilePilot main[data-tool=pdf-a-word] .tooltitle{border-bottom:4px solid var(--pdf-red)}
+.FilePilot main:has(form[data-mode^=pdf]) .fp-eyebrow,.FilePilot main:has(form[data-mode^=pdf]) .tooltitle h1{color:var(--pdf-red-ink)}
+.FilePilot main:has(form[data-mode^=pdf]) .action,.FilePilot main[data-tool=unir] .action,.FilePilot main[data-tool=dividir] .action,.FilePilot main[data-tool=extraer] .action,.FilePilot main[data-tool=word-a-pdf] .action,.FilePilot main[data-tool=pdf-a-word] .action,.FilePilot main[data-tool=jpg-a-pdf] .action{background:var(--pdf-red-ink);color:#fff;border-color:var(--pdf-red-ink)}
+.FilePilot main:has(form[data-mode^=pdf]) .res,.FilePilot main[data-tool=unir] .res,.FilePilot main[data-tool=dividir] .res,.FilePilot main[data-tool=extraer] .res,.FilePilot main[data-tool=word-a-pdf] .res,.FilePilot main[data-tool=pdf-a-word] .res{border-top:5px solid var(--pdf-red)}
+.FilePilot .ws-feature{background:var(--pdf-red);border-color:var(--pdf-red)}
+.FilePilot .ws-feature h2,.FilePilot .ws-feature p{color:#000103}
+.FilePilot .ws-feature a{background:var(--pdf-red-ink);color:#fff!important;border:1px solid #000103}
+body:has(.ws-main) .ws-hero{border:4px solid var(--pdf-red);box-shadow:0 6px 0 #fd151b26}
+body:has(.ws-main) .ws-tag{background:var(--pdf-red);color:#000103!important;display:inline-block;padding:7px 10px;border-radius:5px}
+body:has(.ws-main) .ws-kpi{border-top:5px solid var(--pdf-red)!important}
+body:has(.ws-main) .ws-btn.primary{background:var(--pdf-red-ink)!important;color:#fff!important}
+@media(max-width:670px){.FilePilot #cat-PDF{padding:13px;border-left-width:5px}.FilePilot #cat-PDF>h2{font-size:1.65rem}}
