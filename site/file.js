@@ -1,4 +1,17 @@
 'use strict';
+/* Portfolio usage events: only trusted actions and affirmative consent; no inputs or result values. */
+const portfolioEvent = (() => {
+  const sent = new Set();
+  return (name) => {
+    try {
+      if (!['calculator_used','result_generated','download_requested','comparison_completed','file_processed'].includes(name) || sent.has(name) || location.hostname !== 'fileilotfvm.pages.dev' || navigator.globalPrivacyControl === true  || !Array.isArray(window.dataLayer)) return;
+      const fc = window.googlefc, statuses = fc?.ConsentModePurposeStatusEnum;
+      if (!statuses || typeof statuses.CONSENT_MODE_PURPOSE_STATUS_GRANTED !== 'number' || fc.getGoogleConsentModeValues?.()?.analyticsStoragePurposeConsentStatus !== statuses.CONSENT_MODE_PURPOSE_STATUS_GRANTED) return;
+      if (!window.google_tag_manager?.['GTM-K2ZHS7DB']) return;
+      window.dataLayer.push({event:name}); sent.add(name);
+    } catch (_) { /* Measurement must never interrupt a tool. */ }
+  };
+})();
 /* Shared Google Tag Manager: load only on the production domain after affirmative analytics consent. */
 (function () {
   if (location.hostname !== 'fileilotfvm.pages.dev' || !window.gtag || !window.dataLayer ||
@@ -34,7 +47,7 @@ function init(){
  let queue=[],urls=[],version=0;
  const size=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(n<1024?n:n<1048576?n/1024:n/1048576)+(n<1024?' B':n<1048576?' KB':' MB');
  function reset(){version++;urls.forEach(URL.revokeObjectURL);urls=[];result.replaceChildren();result.textContent=T.waiting}
- function finish(blob,name,count){let a=document.createElement('a');a.className='dl';a.href=URL.createObjectURL(blob);urls.push(a.href);a.download=name;a.textContent=T.download+' · '+name+' · '+size(blob.size)+(count?' · '+count+' '+T.pages:'');result.append(a)}
+ function finish(blob,name,count){let a=document.createElement('a');a.className='dl';a.href=URL.createObjectURL(blob);urls.push(a.href);a.download=name;a.textContent=T.download+' · '+name+' · '+size(blob.size)+(count?' · '+count+' '+T.pages:'');result.append(a);if (blob.size>0)portfolioEvent('file_processed');a.addEventListener('click',event=>{if(event.isTrusted)portfolioEvent('download_requested')})}
  function showQueue(){reset();$('list').replaceChildren();queue.forEach((f,i)=>{const item=document.createElement('div');item.className='queue';let title=document.createElement('span');title.textContent=(i+1)+'. '+f.name+' · '+size(f.size);item.append(title);
  for(const [name,symbol,action,disabled] of [[T.up,'↑',()=>{[queue[i-1],queue[i]]=[queue[i],queue[i-1]]},i===0],[T.down,'↓',()=>{[queue[i+1],queue[i]]=[queue[i],queue[i+1]]},i===queue.length-1],[T.remove,'×',()=>queue.splice(i,1),false]]){const b=document.createElement('button');b.type='button';b.textContent=symbol;b.setAttribute('aria-label',name+' '+f.name);b.disabled=disabled;b.onclick=()=>{action();showQueue()};if(input.multiple||symbol==='×')item.append(b)}$('list').append(item)});submit.disabled=queue.length<(tool==='unir'?2:1)}
  if(input){const add=files=>{if(!files.length)return;queue=input.multiple?[...queue,...files]:[files[0]];showQueue()};input.onchange=()=>{add([...input.files]);input.value=''};const drop=$('drop');['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');add([...e.dataTransfer.files])};showQueue()}
