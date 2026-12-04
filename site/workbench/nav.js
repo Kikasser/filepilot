@@ -1,5 +1,12 @@
 'use strict';
 (()=>{
+// Public contact link, translated and available without form or account.
+const footer=document.querySelector('footer');
+if(footer&&!footer.querySelector('a[href^="mailto:franvidalmartinezz@gmail.com"]')){
+ const labels={"es": "Contacto por correo", "en": "Email contact", "fr": "Contact par e-mail", "de": "Kontakt per E-Mail", "pt": "Contacto por e-mail", "it": "Contatto via e-mail"};
+ const a=document.createElement('a');a.href='mailto:franvidalmartinezz@gmail.com';a.textContent=labels[document.documentElement.lang]||labels.en;
+ (footer.querySelector('nav:not(.locale-links)')||footer).append(a);
+}
 const menus=[...document.querySelectorAll('.fp-nav details')];
 menus.forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)menus.filter(m=>m!==menu).forEach(m=>m.open=false)}));
 document.addEventListener('click',event=>{for(const m of menus)if(!m.contains(event.target))m.open=false});
